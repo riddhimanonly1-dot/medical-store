@@ -5,478 +5,180 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>UP FSDA Compliant Medical Store Portal</title>
   <style>
-    :root {
-      --navy: #0f172a;
-      --emerald: #047857;
-      --emerald-light: #ecfdf5;
-      --emerald-border: #a7f3d0;
-      --gold: #b45309;
-      --gold-bg: #fffbeb;
-      --slate-bg: #f1f5f9;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--slate-bg);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: 48px;
-    }
-    /* Top Authority Bar */
-    .gov-bar {
-      background: linear-gradient(90deg, #064e3b 0%, #047857 50%, #065f46 100%);
-      color: #ffffff;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 10px 16px;
-      text-transform: uppercase;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-    /* Header Card */
-    .header-wrap {
-      background: #ffffff;
-      border-bottom: 2px solid #e2e8f0;
-      padding: 22px 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    .title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.3px;
-    }
-    .verified-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--emerald-light);
-      color: var(--emerald);
-      border: 1.5px solid var(--emerald-border);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      background: #10b981;
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .address {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-top: 6px;
-      font-weight: 500;
-    }
-    .meta-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .pill-call {
-      background: var(--navy);
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .pill-time {
-      background: var(--gold-bg);
-      color: var(--gold);
-      border: 1px solid #fde68a;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 8px;
-    }
-    /* Main Content */
-    .main-grid {
-      padding: 20px 16px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 680px) {
-      .two-col { grid-template-columns: 1fr 1fr; }
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-    .card-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--emerald);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .licence-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      padding: 7px 0;
-      border-bottom: 1px dashed #e2e8f0;
-    }
-    .licence-row:last-child { border-bottom: none; }
-    .licence-label { color: var(--text-muted); font-weight: 600; }
-    .licence-val { color: var(--navy); font-weight: 800; font-family: monospace; font-size: 13.5px; }
-    /* Pharmacist Box */
-    .pharm-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .pharm-avatar {
-      width: 68px;
-      height: 68px;
-      border-radius: 12px;
-      border: 2px solid var(--emerald);
-      background: #e2e8f0;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-    .pharm-name {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-    .pharm-reg {
-      display: inline-block;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-    /* Stock Table Section */
-    .stock-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
-    .stock-header {
-      padding: 16px 18px;
-      background: #f8fafc;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    .stock-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stock-top h2 {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-    .sunday-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--emerald);
-      background: var(--emerald-light);
-      border: 1px solid var(--emerald-border);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .search-box {
-      width: 100%;
-      padding: 11px 14px;
-      font-size: 14px;
-      border: 1.5px solid #94a3b8;
-      border-radius: 10px;
-      outline: none;
-    }
-    .search-box:focus {
-      border-color: var(--emerald);
-      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15);
-    }
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 13px;
-    }
-    th {
-      background: var(--navy);
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      padding: 11px 14px;
-    }
-    td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: middle;
-    }
-    tr:hover td { background: #f8fafc; }
-    .med-name { font-weight: 700; color: var(--navy); font-size: 13.5px; }
-    .med-salt { color: var(--text-muted); font-size: 12px; }
-    .price-tag { font-weight: 800; color: var(--navy); font-size: 13.5px; }
-    .stock-badge {
-      background: #dcfce7;
-      color: #166534;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 4px 9px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    /* Printable Counter QR Standee */
-    .qr-card {
-      background: #ffffff;
-      border: 2.5px dashed var(--emerald);
-      border-radius: 16px;
-      padding: 24px 18px;
-      text-align: center;
-      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.08);
-    }
-    .qr-heading {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      color: var(--emerald);
-      text-transform: uppercase;
-    }
-    .qr-store {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-top: 4px;
-    }
-    .qr-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-    .qr-frame {
-      margin: 16px auto;
-      width: 176px;
-      height: 176px;
-      padding: 8px;
-      border: 4px solid var(--navy);
-      border-radius: 14px;
-      background: #ffffff;
-    }
-    .qr-frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .qr-url {
-      display: inline-block;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-family: monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-      word-break: break-all;
-    }
-    .print-btn {
-      margin-top: 14px;
-      background: var(--emerald);
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .print-btn:hover { background: #065f46; }
-    .footer-note {
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 8px;
-    }
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff; padding: 0; }
-      .qr-card { border: 3px solid #047857; box-shadow: none; }
-    }
+    body { font-family: Arial, sans-serif; background: #f1f5f9; color: #0f172a; padding-bottom: 40px; }
+    .gov-bar { background: #047857; color: #fff; text-align: center; font-size: 12px; font-weight: bold; padding: 10px; }
+    .header-wrap { background: #fff; border-bottom: 2px solid #cbd5e1; padding: 20px 16px; }
+    .container { max-width: 800px; margin: 0 auto; }
+    .title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    h1 { font-size: 22px; font-weight: 800; }
+    .badge { background: #ecfdf5; color: #047857; border: 1.5px solid #a7f3d0; font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; }
+    .address { color: #475569; font-size: 14px; margin-top: 6px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .pill-call { background: #0f172a; color: #fff; text-decoration: none; font-size: 13px; font-weight: bold; padding: 7px 14px; border-radius: 8px; }
+    .pill-time { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 8px; }
+    .grid { padding: 18px 16px 0; display: flex; flex-direction: column; gap: 16px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; }
+    .card-title { font-size: 12px; font-weight: 800; color: #047857; text-transform: uppercase; margin-bottom: 10px; }
+    .row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; }
+    .row:last-child { border-bottom: none; }
+    .pharm { display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 64px; height: 64px; border-radius: 10px; border: 2px solid #047857; background: #dbeafe; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #0f172a; flex-shrink: 0; }
+    .stock-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; }
+    .stock-head { padding: 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+    .search { width: 100%; padding: 10px 12px; font-size: 14px; border: 1.5px solid #94a3b8; border-radius: 8px; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th { background: #0f172a; color: #fff; padding: 10px 12px; font-size: 11.5px; text-transform: uppercase; }
+    td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; }
+    .in-stock { background: #dcfce7; color: #166534; font-weight: bold; font-size: 11px; padding: 3px 8px; border-radius: 6px; }
+    .qr-box { background: #fff; border: 2px dashed #047857; border-radius: 14px; padding: 20px; text-align: center; }
+    .qr-img { width: 160px; height: 160px; border: 4px solid #0f172a; border-radius: 10px; margin: 12px auto; display: block; }
+    .btn { background: #047857; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    @media print { .no-print { display: none; } }
   </style>
 </head>
 <body>
-
-  <div class="gov-bar">
-    ✓ UP FSDA CIRCULAR 3208 COMPLIANT • PUBLIC MEDICINE &amp; LICENCE DISCLOSURE
-  </div>
+  <div class="gov-bar">UP FSDA CIRCULAR 3208 COMPLIANT &bull; PUBLIC MEDICINE &amp; LICENCE PORTAL</div>
 
   <header class="header-wrap">
     <div class="container">
       <div class="title-row">
-        <h1 id="storeName"></h1>
-        <span class="verified-badge">
-          <span class="pulse-dot"></span> INSPECTION READY
-        </span>
+        <h1 id="storeName">Kanpur Medicos &amp; Surgical Store</h1>
+        <span class="badge">&#10003; INSPECTION READY</span>
       </div>
-      <p id="storeAddress" class="address"></p>
-      <div class="meta-pills">
-        <a id="storePhoneLink" href="#" class="pill-call">📞 <span id="storePhone"></span></a>
-        <span class="pill-time">🕒 Last Stock Sync: <strong id="lastUpdated"></strong></span>
+      <p id="storeAddress" class="address">Shop 14, Birhana Road, Near Phool Bagh, Kanpur, UP 208001</p>
+      <div class="pills">
+        <a id="storePhoneLink" href="tel:+919839012345" class="pill-call">Call: <span id="storePhone">+91 98390 12345</span></a>
+        <span class="pill-time">Last Stock Sync: <strong id="lastUpdated">29 Dec 2026, 01:15 PM</strong></span>
       </div>
     </div>
   </header>
 
-  <main class="container main-grid">
+  <main class="container grid">
     <section class="two-col">
-      <!-- Drug Licence Details -->
       <div class="card">
-        <div class="card-title">📋 Valid Drug Licence Details</div>
-        <div class="licence-row">
-          <span class="licence-label">Form 20 (Retail Sale)</span>
-          <span id="form20" class="licence-val"></span>
+        <div class="card-title">Valid Drug Licence Details</div>
+        <div class="row"><span>Form 20 (Retail Sale)</span><strong id="form20">UP-KNP-20-2024-00841</strong></div>
+        <div class="row"><span>Form 21 (Schedule C/C1)</span><strong id="form21">UP-KNP-21-2024-00842</strong></div>
+        <div class="row"><span>Licence Valid Till</span><strong id="validTill" style="color:#047857;">31-Dec-2029</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Registered Pharmacist</div>
+        <div class="pharm">
+          <div class="avatar" id="pharmInitials">RK</div>
+          <div>
+            <div style="font-weight:800;font-size:15px;" id="pharmacistName">Ramesh Kumar Verma (B.Pharm)</div>
+            <div style="font-size:12.5px;margin-top:4px;">UPSPC Reg No: <strong id="pharmacistReg">UPSPC-48291</strong></div>
+            <div style="font-size:11.5px;color:#047857;font-weight:bold;margin-top:4px;">&#10003; Full-Time Duty Verified</div>
+          </div>
         </div>
-        <div class="licence-row">
-          <span class="licence-label">Form 21 (Schedule C/C1)</span>
-          <span id="form21" class="licence-val"></span>
+      </div>
+    </section>
+
+    <section class="stock-box">
+      <div class="stock-head">
+        <div class="title-row">
+          <h2 style="font-size:16px;font-weight:800;">Weekly Available Medicine Stock</h2>
+          <span class="badge">Updated Every Sunday</span>
         </div>
-        <div class="licence-row">
-          <span class="licence-label">Licence Valid Till</span>
-🩺 Appointed Registered Pharmacist
+        <input type="text" id="searchInput" class="search no-print" onkeyup="filterMeds()" placeholder="Search medicine brand or generic salt..." />
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine &amp; Salt</th>
+              <th>Mfr / Pack</th>
+              <th id="ptrCol" style="display:none;">PTR (Rs)</th>
+              <th>MRP / PTC (Rs)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="medTable"></tbody>
+        </table>
+      </div>
+    </section>
 
+    <section class="qr-box">
+      <div style="font-size:12px;font-weight:800;color:#047857;text-transform:uppercase;">Mandatory Billing Counter QR Standee</div>
+      <div style="font-size:18px;font-weight:800;margin-top:4px;" id="qrTitle">Kanpur Medicos &amp; Surgical Store</div>
+      <div style="font-size:12px;color:#475569;">Scan QR to verify Drug Licence, Pharmacist &amp; Weekly Stock</div>
+      <img id="qrImg" class="qr-img" src="" alt="Counter QR" />
+      <div id="qrUrl" style="font-family:monospace;font-size:12px;font-weight:bold;background:#f1f5f9;padding:6px 10px;border-radius:6px;display:inline-block;"></div>
+      <div class="no-print"><button class="btn" onclick="window.print()">Print Counter QR Poster</button></div>
+    </section>
+  </main>
 
+  <script>
+    var STORES = {
+      "kanpur-medicos": {
+        name: "Kanpur Medicos & Surgical Store",
+        isHospital: false,
+        address: "Shop 14, Birhana Road, Near Phool Bagh, Kanpur, UP 208001",
+        phone: "+91 98390 12345",
+        form20: "UP-KNP-20-2024-00841",
+        form21: "UP-KNP-21-2024-00842",
+        validTill: "31-Dec-2029",
+        pharmacistName: "Ramesh Kumar Verma (B.Pharm)",
+        pharmacistReg: "UPSPC-48291",
+        initials: "RK",
+        lastUpdated: "29 Dec 2026, 01:15 PM",
+        medicines: [
+          { name: "Dolo 650mg Tablet", salt: "Paracetamol 650mg", mfr: "Micro Labs", pack: "15 Tabs", ptr: 24.50, ptc: 33.75 },
+          { name: "Augmentin 625 Duo", salt: "Amoxicillin + Clavulanic Acid", mfr: "GSK", pack: "10 Tabs", ptr: 162.00, ptc: 223.40 },
+          { name: "Pan-D Capsule", salt: "Pantoprazole + Domperidone", mfr: "Alkem", pack: "15 Caps", ptr: 145.00, ptc: 199.00 },
+          { name: "Telma 40 Tablet", salt: "Telmisartan 40mg", mfr: "Glenmark", pack: "15 Tabs", ptr: 168.00, ptc: 231.50 },
+          { name: "Azithral 500 Tablet", salt: "Azithromycin 500mg", mfr: "Alembic", pack: "5 Tabs", ptr: 95.00, ptc: 131.00 }
+        ]
+      }
+    };
 
+    var slug = new URLSearchParams(window.location.search).get("store") || "kanpur-medicos";
+    var store = STORES[slug] || STORES["kanpur-medicos"];
 
-UPSPC Reg No: 
-✓ Full-Time Duty Verified
+    document.getElementById("storeName").textContent = store.name;
+    document.getElementById("qrTitle").textContent = store.name;
+    document.getElementById("storeAddress").textContent = store.address;
+    document.getElementById("storePhone").textContent = store.phone;
+    document.getElementById("storePhoneLink").href = "tel:" + store.phone;
+    document.getElementById("lastUpdated").textContent = store.lastUpdated;
+    document.getElementById("form20").textContent = store.form20;
+    document.getElementById("form21").textContent = store.form21;
+    document.getElementById("validTill").textContent = store.validTill;
+    document.getElementById("pharmacistName").textContent = store.pharmacistName;
+    document.getElementById("pharmacistReg").textContent = store.pharmacistReg;
+    document.getElementById("pharmInitials").textContent = store.initials;
 
+    var url = window.location.href;
+    document.getElementById("qrUrl").textContent = url;
+    document.getElementById("qrImg").src = "https://qrserver.com" + encodeURIComponent(url);
 
-Weekly Available Medicine Stock
-Updated Every Sunday
+    if (store.isHospital) { document.getElementById("ptrCol").style.display = "table-cell"; }
 
+    function draw(list) {
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var m = list[i];
+        html += "<tr><td><strong>" + m.name + "</strong><br><small style='color:#475569'>" + m.salt + "</small></td>";
+        html += "<td>" + m.mfr + "<br><small style='color:#475569'>" + m.pack + "</small></td>";
+        if (store.isHospital) { html += "<td><strong>Rs " + m.ptr.toFixed(2) + "</strong></td>"; }
+        html += "<td><strong>Rs " + m.ptc.toFixed(2) + "</strong></td>";
+        html += "<td><span class='in-stock'>In Stock</span></td></tr>";
+      }
+      document.getElementById("medTable").innerHTML = html;
+    }
 
+    function filterMeds() {
+      var q = document.getElementById("searchInput").value.toLowerCase();
+      var res = store.medicines.filter(function(m) {
+        return m.name.toLowerCase().indexOf(q) > -1 || m.salt.toLowerCase().indexOf(q) > -1;
+      });
+      draw(res);
+    }
 
-Medicine & Generic Salt	Manufacturer / Pack	PTR (₹)	MRP / PTC (₹)	Status
-
-Copy-Paste This Entire Code Into index.html on GitHubExport to Sheets
-Mandatory Billing Counter QR Standee
-
-Scan QR to view Drug Licence, Pharmacist Credentials & Weekly Stock
-
-
-
-
-
-
-
-🖨️ Print / Download Counter QR Poster
-Digital compliance record maintained per Uttar Pradesh FSDA Directive (Circular No. FSDA/OC/2026-27/3208).
-
-// Built-in crisp vector pharmacist portrait (never breaks on slow internet)
-const DEFAULT_PHARMACIST_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
-<svg xmlns="http://w3.org" viewBox="0 0 120 120"> <rect width="120" height="120" fill="#e2e8f0"/> <circle cx="60" cy="42" r="22" fill="#0f172a"/> <path d="M22 115c0-22 17-36 38-36s38 14 38 36" fill="#ffffff"/> <path d="M44 79l16 24 16-24" fill="none" stroke="#047857" stroke-width="4"/> <rect x="74" y="88" width="14" height="14" rx="2" fill="#047857"/> <path d="M81 91v8M77 95h8" stroke="#ffffff" stroke-width="2.5"/> </svg>
-);
-// ===============================================================
-// ADD YOUR PAYING CUSTOMERS BELOW (COPY-PASTE 1 BLOCK PER STORE)
-// ===============================================================
-const STORES = {
-"kanpur-medicos": {
-name: "Kanpur Medicos & Surgical Store",
-isHospital: false, // Set to true for Hospital Pharmacies to show PTR column
-address: "Shop 14, Birhana Road, Near Phool Bagh, Kanpur, UP 208001",
-phone: "+91 98390 12345",
-form20: "UP-KNP-20-2024-00841",
-form21: "UP-KNP-21-2024-00842",
-validTill: "31-Dec-2029",
-pharmacistName: "Ramesh Kumar Verma (B.Pharm)",
-pharmacistReg: "UPSPC-48291",
-pharmacistPhoto: DEFAULT_PHARMACIST_SVG,
-lastUpdated: "29 Dec 2026, 01:05 PM",
-medicines: [
-{ name: "Dolo 650mg Tablet", salt: "Paracetamol 650mg", mfr: "Micro Labs", pack: "15 Tabs", ptr: 24.50, ptc: 33.75 },
-{ name: "Augmentin 625 Duo", salt: "Amoxicillin + Clavulanic Acid", mfr: "GSK", pack: "10 Tabs", ptr: 162.00, ptc: 223.40 },
-{ name: "Pan-D Capsule", salt: "Pantoprazole + Domperidone", mfr: "Alkem", pack: "15 Caps", ptr: 145.00, ptc: 199.00 },
-{ name: "Telma 40 Tablet", salt: "Telmisartan 40mg", mfr: "Glenmark", pack: "15 Tabs", ptr: 168.00, ptc: 231.50 },
-{ name: "Azithral 500 Tablet", salt: "Azithromycin 500mg", mfr: "Alembic", pack: "5 Tabs", ptr: 95.00, ptc: 131.00 },
-{ name: "Shelcal 500 Tablet", salt: "Calcium + Vitamin D3", mfr: "Torrent", pack: "15 Tabs", ptr: 102.00, ptc: 144.30 }
-]
-}
-};
-const urlParams = new URLSearchParams(window.location.search);
-const storeSlug = urlParams.get("store") || "kanpur-medicos";
-const store = STORES[storeSlug] || STORES["kanpur-medicos"];
-document.title = store.name + " | UP FSDA Portal";
-document.getElementById("storeName").textContent = store.name;
-document.getElementById("qrStoreTitle").textContent = store.name;
-document.getElementById("storeAddress").textContent = store.address;
-document.getElementById("storePhone").textContent = store.phone;
-document.getElementById("storePhoneLink").href = "tel:" + store.phone;
-document.getElementById("lastUpdated").textContent = store.lastUpdated;
-document.getElementById("form20").textContent = store.form20;
-document.getElementById("form21").textContent = store.form21;
-document.getElementById("validTill").textContent = store.validTill;
-document.getElementById("pharmacistName").textContent = store.pharmacistName;
-document.getElementById("pharmacistReg").textContent = store.pharmacistReg;
-document.getElementById("pharmacistPhoto").src = store.pharmacistPhoto || DEFAULT_PHARMACIST_SVG;
-const currentUrl = window.location.href;
-document.getElementById("qrUrlText").textContent = currentUrl;
-document.getElementById("qrImage").src =
-"qrserver.com" + encodeURIComponent(currentUrl);
-if (store.isHospital) {
-document.getElementById("ptrHeader").style.display = "table-cell";
-}
-function renderTable(list) {
-const tbody = document.getElementById("medicineTable");
-tbody.innerHTML = list.map(m => `
-{store.isHospital ? `<td class="price-tag">₹{m.ptr.toFixed(2)}` : ""}
-₹${m.ptc.toFixed(2)}✓ In Stock`).join("");
-}
-function filterMedicines() {
-const q = document.getElementById("searchInput").value.toLowerCase();
-const filtered = store.medicines.filter(m =>
-m.name.toLowerCase().includes(q) || m.salt.toLowerCase().includes(q)
-);
-renderTable(filtered);
-}
-renderTable(store.medicines);
+    draw(store.medicines);
+  </script>
+</body>
+</html>
