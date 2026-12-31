@@ -1,141 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedBill Easy POS | UP FSDA Auto-Sync</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #eef2f6; color: #0f172a; padding-bottom: 40px; }
+    .topbar { background: #0f172a; color: #ffffff; padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .brand { font-size: 18px; font-weight: 800; color: #34d399; letter-spacing: -0.3px; }
+    .brand span { color: #ffffff; font-weight: 600; font-size: 13px; margin-left: 8px; }
+    .sync-badge { background: #064e3b; border: 1px solid #10b981; color: #a7f3d0; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; }
+    .wrap { max-width: 1120px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; }
+    @media (max-width: 840px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 20px; box-shadow: 0 4px 12px rgba(15,23,42,0.05); }
+    .card-title { font-size: 14px; font-weight: 800; text-transform: uppercase; color: #047857; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .step-label { font-size: 11.5px; font-weight: 700; color: #475569; margin-bottom: 4px; display: block; }
+    .row-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .row-add { display: grid; grid-template-columns: 2fr 0.8fr 1fr; gap: 10px; align-items: end; background: #f8fafc; padding: 12px; border-radius: 10px; border: 1px solid #e2e8f0; margin-bottom: 14px; }
+    @media (max-width: 540px) { .row-add { grid-template-columns: 1fr; } }
+    input, select { width: 100%; padding: 11px 12px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 14px; background: #ffffff; color: #0f172a; font-weight: 600; }
+    input:focus, select:focus { outline: none; border-color: #047857; box-shadow: 0 0 0 3px rgba(4,120,87,0.15); }
+    .btn { background: #047857; color: #ffffff; border: none; padding: 12px 16px; border-radius: 8px; font-weight: 800; font-size: 14px; cursor: pointer; text-align: center; }
+    .btn:hover { background: #065f46; }
+    .btn-print { background: #0f172a; color: #ffffff; flex: 1; }
+    .btn-wa { background: #16a34a; color: #ffffff; flex: 1; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th { background: #0f172a; color: #ffffff; padding: 10px 12px; font-size: 11.5px; text-transform: uppercase; }
+    td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    .summary-panel { background: #ecfdf5; border: 1.5px solid #a7f3d0; border-radius: 12px; padding: 16px; margin-top: 14px; }
+    .summary-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .grand-amt { font-size: 26px; font-weight: 900; color: #064e3b; }
+    .action-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .receipt { border: 2px dashed #64748b; padding: 18px; font-family: "Courier New", Courier, monospace; font-size: 12.5px; background: #fffbeb; border-radius: 10px; line-height: 1.5; }
+    .pill-ok { background: #dcfce7; color: #166534; font-weight: 800; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; }
+    .pill-low { background: #fee2e2; color: #991b1b; font-weight: 800; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; }
+    @media print { .no-print { display: none !important; } body { background: #fff; } .wrap { display: block; } .receipt { border: none; background: #fff; padding: 0; } }
+  </style>
+</head>
 <body>
   <div class="topbar no-print">
-    <div class="brand">MedBill Pro POS + UP FSDA Auto-Sync</div>
-    <div class="fsda-pill" id="syncStatus">&#10003; UP FSDA Website Stock Synced: Just Now</div>
+    <div class="brand">MedBill Easy POS <span>| 3-Click Chemist Billing</span></div>
+    <div class="sync-badge" id="syncBadge">&#10003; UP FSDA Website Stock Synced</div>
   </div>
 
   <div class="wrap">
-    <!-- Left: Billing & Inventory -->
-    <div style="display:flex;flex-direction:column;gap:16px;">
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <!-- Main Easy Billing Card -->
       <div class="card no-print">
-        <div class="card-h">
-          <span>1. Create GST Retail Bill</span>
-          <span style="font-size:11px;color:#475569;">Invoice #<span id="invNo">1001</span></span>
-        </div>
-        <div class="form-grid">
-          <input type="text" id="custName" placeholder="Patient Name (e.g. Rajesh)" />
-          <input type="text" id="custPhone" placeholder="Patient WhatsApp (10 digits)" />
-          <input type="text" id="docName" placeholder="Doctor Name (for Sch-H)" />
-        </div>
-        <div class="form-grid">
-          <select id="medSelect"></select>
-          <input type="number" id="medQty" value="1" min="1" placeholder="Qty (Strips)" />
-          <button class="btn" onclick="addItem()">+ Add to Bill</button>
+        <div class="card-title">
+          <span>Step 1: Quick Customer Bill</span>
+          <span style="color:#0f172a;font-family:monospace;">BILL #<span id="invNo">1001</span></span>
         </div>
 
-        <table>
-          <thead>
-            <tr><th>Medicine</th><th>Batch / Exp</th><th>Qty</th><th>MRP</th><th>GST</th><th>Total</th><th></th></tr>
-          </thead>
-          <tbody id="billBody"></tbody>
-        </table>
+        <div class="row-add">
+          <div>
+            <label class="step-label">1. Select Medicine</label>
+            <select id="medSelect"></select>
+          </div>
+          <div>
+            <label class="step-label">2. Qty (Strips)</label>
+            <input type="number" id="medQty" value="1" min="1" />
+          </div>
+          <button class="btn" onclick="addItem()">+ Add Item</button>
+        </div>
 
-        <div class="total-box">
-          <div style="font-size:12px;color:#475569;">Taxable: ₹<span id="subTot">0.00</span> | GST (12%): ₹<span id="gstTot">0.00</span></div>
-          <div class="grand-total">Grand Total: ₹<span id="grandTot">0.00</span></div>
-          <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
-            <button class="btn btn-dark" onclick="completeSale(true)">Print Thermal GST Bill</button>
-            <button class="btn btn-wa" onclick="sendBillWhatsApp()">Send Bill on WhatsApp</button>
+        <div class="row-3">
+          <div>
+            <label class="step-label">Patient Name (Optional)</label>
+            <input type="text" id="custName" onkeyup="refreshUI()" placeholder="Walk-in Customer" />
+          </div>
+          <div>
+            <label class="step-label">Patient WhatsApp (Optional)</label>
+            <input type="text" id="custPhone" placeholder="98390XXXXX" />
+          </div>
+          <div>
+            <label class="step-label">Doctor Name (For Sch-H)</label>
+            <input type="text" id="docName" onkeyup="refreshUI()" placeholder="Dr. Name" />
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Medicine</th><th>Batch / Exp</th><th>Qty</th><th>Rate</th><th>Total</th><th></th></tr>
+            </thead>
+            <tbody id="billBody"></tbody>
+          </table>
+        </div>
+
+        <div class="summary-panel">
+          <div class="summary-top">
+            <div style="font-size:12.5px;color:#065f46;font-weight:700;">
+              Taxable: ₹<span id="subTot">0.00</span> &bull; GST (12%): ₹<span id="gstTot">0.00</span>
+            </div>
+            <div class="grand-amt">₹<span id="grandTot">0.00</span></div>
+          </div>
+          <div class="action-btns">
+            <button class="btn btn-print" onclick="completeSale(true)">Print GST Bill</button>
+            <button class="btn btn-wa" onclick="sendWhatsApp()">Send Bill on WhatsApp</button>
           </div>
         </div>
       </div>
 
-      <!-- Live Stock & UP FSDA Sync Table -->
+      <!-- Live Stock Card -->
       <div class="card no-print">
-        <div class="card-h">
-          <span>2. Live Inventory (Auto-Updates UP FSDA Website)</span>
-          <a href="./index.html" target="_blank" style="font-size:11.5px;color:#0284c7;font-weight:800;">View Live FSDA Portal &#8599;</a>
+        <div class="card-title">
+          <span>Step 2: Live Shop Stock (Auto-Updates FSDA Site)</span>
+          <a href="./index.html" target="_blank" style="font-size:12px;color:#0284c7;text-decoration:none;">Open FSDA Portal &#8599;</a>
         </div>
-        <table>
-          <thead>
-            <tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>MRP</th><th>Stock Left</th></tr>
-          </thead>
-          <tbody id="stockBody"></tbody>
-        </table>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Medicine</th><th>Batch</th><th>Expiry</th><th>MRP</th><th>Available</th></tr>
+            </thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
 
-    <!-- Right: Thermal Receipt Preview -->
+    <!-- Right Thermal Receipt Preview -->
     <div class="card">
-      <div class="card-h no-print"><span>3. GST Thermal Receipt Preview</span></div>
-      <div class="receipt" id="receiptBox">
-        <div style="text-align:center;font-weight:bold;font-size:14px;">KANPUR MEDICOS &amp; SURGICAL STORE</div>
-        <div style="text-align:center;font-size:11px;">Shop 14, Birhana Road, Kanpur | GSTIN: 09AAAFK1234A1Z5</div>
-        <div style="text-align:center;font-size:11px;">DL No: UP-KNP-20-00841 / 21-00842</div>
-        <hr style="margin:8px 0;border:0;border-top:1px dashed #64748b;" />
-        <div>Bill No: <span id="rInv">1001</span> | Date: <span id="rDate"></span></div>
-        <div>Patient: <span id="rCust">Walk-in Customer</span> | Dr: <span id="rDoc">Self</span></div>
-        <hr style="margin:8px 0;border:0;border-top:1px dashed #64748b;" />
-        <div id="rItems">No items added yet.</div>
-        <hr style="margin:8px 0;border:0;border-top:1px dashed #64748b;" />
-        <div style="text-align:right;font-weight:bold;font-size:13px;">NET PAYABLE: ₹<span id="rTotal">0.00</span></div>
-        <div style="text-align:center;font-size:10.5px;margin-top:8px;">Scan counter QR to verify UP FSDA weekly stock.<br>Thank you! Get well soon.</div>
+      <div class="card-title no-print"><span>Live GST Thermal Receipt</span></div>
+      <div class="receipt">
+        <div style="text-align:center;font-weight:bold;font-size:15px;">KANPUR MEDICOS &amp; SURGICAL STORE</div>
+        <div style="text-align:center;font-size:11.5px;">Shop 14, Birhana Road, Kanpur, UP</div>
+        <div style="text-align:center;font-size:11.5px;">DL: UP-KNP-20-00841 | GST: 09AAAFK1234A1Z5</div>
+        <hr style="margin:10px 0;border:0;border-top:1px dashed #64748b;" />
+        <div><strong>Bill No:</strong> <span id="rInv">1001</span> &nbsp;|&nbsp; <strong>Date:</strong> <span id="rDate"></span></div>
+        <div><strong>Patient:</strong> <span id="rCust">Walk-in Customer</span></div>
+        <div><strong>Doctor:</strong> <span id="rDoc">Self</span></div>
+        <hr style="margin:10px 0;border:0;border-top:1px dashed #64748b;" />
+        <div id="rItems" style="min-height:60px;">Select a medicine and click + Add Item...</div>
+        <hr style="margin:10px 0;border:0;border-top:1px dashed #64748b;" />
+        <div style="text-align:right;font-weight:bold;font-size:15px;">TOTAL PAYABLE: ₹<span id="rTotal">0.00</span></div>
+        <div style="text-align:center;font-size:11px;margin-top:10px;">UP FSDA Circular 3208 Compliant Store<br>Thank you! Visit again.</div>
       </div>
     </div>
   </div>
 
   <script>
     var inventory = [
-      { id: 1, name: "Dolo 650mg Tab", batch: "DL842", exp: "08/28", mrp: 33.75, stock: 45 },
+      { id: 1, name: "Dolo 650mg Tablet", batch: "DL842", exp: "08/28", mrp: 33.75, stock: 45 },
       { id: 2, name: "Augmentin 625 Duo", batch: "AG119", exp: "05/27", mrp: 223.40, stock: 18 },
       { id: 3, name: "Pan-D Capsule", batch: "PD904", exp: "11/27", mrp: 199.00, stock: 8 },
-      { id: 4, name: "Telma 40 Tab", batch: "TM310", exp: "02/28", mrp: 231.50, stock: 30 },
-      { id: 5, name: "Azithral 500 Tab", batch: "AZ552", exp: "09/27", mrp: 131.00, stock: 22 }
+      { id: 4, name: "Telma 40 Tablet", batch: "TM310", exp: "02/28", mrp: 231.50, stock: 30 },
+      { id: 5, name: "Azithral 500 Tablet", batch: "AZ552", exp: "09/27", mrp: 131.00, stock: 22 }
     ];
     var cart = [];
     var invCounter = 1001;
     document.getElementById("rDate").textContent = new Date().toLocaleDateString("en-IN");
 
     function refreshUI() {
-      var sel = document.getElementById("medSelect");
-      sel.innerHTML = inventory.map(function(m) {
-        return "<option value='" + m.id + "'>" + m.name + " (₹" + m.mrp + " | Stock: " + m.stock + ")</option>";
+      document.getElementById("medSelect").innerHTML = inventory.map(function(m) {
+        return "<option value='" + m.id + "'>" + m.name + " — ₹" + m.mrp + " (" + m.stock + " left)</option>";
       }).join("");
 
       document.getElementById("stockBody").innerHTML = inventory.map(function(m) {
-        var cls = m.stock < 10 ? "low-stock" : "ok-stock";
+        var cls = m.stock < 10 ? "pill-low" : "pill-ok";
         return "<tr><td><strong>" + m.name + "</strong></td><td>" + m.batch + "</td><td>" + m.exp + "</td><td>₹" + m.mrp.toFixed(2) + "</td><td><span class='" + cls + "'>" + m.stock + " strips</span></td></tr>";
       }).join("");
 
-      var sub = 0;
-      document.getElementById("billBody").innerHTML = cart.map(function(c, idx) {
+      var total = 0;
+      document.getElementById("billBody").innerHTML = cart.map(function(c, i) {
         var line = c.mrp * c.qty;
-        sub += line;
-        return "<tr><td>" + c.name + "</td><td>" + c.batch + " (" + c.exp + ")</td><td>" + c.qty + "</td><td>₹" + c.mrp.toFixed(2) + "</td><td>12%</td><td><strong>₹" + line.toFixed(2) + "</strong></td><td><button onclick='removeItem(" + idx + ")' style='color:red;border:none;background:none;cursor:pointer;font-weight:bold;'>X</button></td></tr>";
+        total += line;
+        return "<tr><td><strong>" + c.name + "</strong></td><td>" + c.batch + " (" + c.exp + ")</td><td>" + c.qty + "</td><td>₹" + c.mrp.toFixed(2) + "</td><td><strong>₹" + line.toFixed(2) + "</strong></td><td><button onclick='delItem(" + i + ")' style='color:#dc2626;border:none;background:none;font-weight:800;cursor:pointer;'>✕</button></td></tr>";
       }).join("");
 
-      var taxable = sub / 1.12;
-      var gst = sub - taxable;
+      var taxable = total / 1.12;
       document.getElementById("subTot").textContent = taxable.toFixed(2);
-      document.getElementById("gstTot").textContent = gst.toFixed(2);
-      document.getElementById("grandTot").textContent = sub.toFixed(2);
-      document.getElementById("rTotal").textContent = sub.toFixed(2);
+      document.getElementById("gstTot").textContent = (total - taxable).toFixed(2);
+      document.getElementById("grandTot").textContent = total.toFixed(2);
+      document.getElementById("rTotal").textContent = total.toFixed(2);
       document.getElementById("rCust").textContent = document.getElementById("custName").value || "Walk-in Customer";
       document.getElementById("rDoc").textContent = document.getElementById("docName").value || "Self";
       document.getElementById("rItems").innerHTML = cart.length ? cart.map(function(c) {
-        return "<div>" + c.name + " x" + c.qty + " — ₹" + (c.mrp * c.qty).toFixed(2) + "</div>";
-      }).join("") : "No items added yet.";
+        return "<div>" + c.name + " x " + c.qty + " = <strong>₹" + (c.mrp * c.qty).toFixed(2) + "</strong></div>";
+      }).join("") : "Select a medicine and click + Add Item...";
     }
 
     function addItem() {
       var id = parseInt(document.getElementById("medSelect").value);
       var qty = parseInt(document.getElementById("medQty").value) || 1;
       var item = inventory.find(function(m) { return m.id === id; });
-      if (!item || item.stock < qty) { alert("Insufficient stock!"); return; }
+      if (!item || item.stock < qty) { alert("Not enough stock!"); return; }
       cart.push({ id: item.id, name: item.name, batch: item.batch, exp: item.exp, mrp: item.mrp, qty: qty });
       refreshUI();
     }
 
-    function removeItem(idx) { cart.splice(idx, 1); refreshUI(); }
+    function delItem(i) { cart.splice(i, 1); refreshUI(); }
 
     function completeSale(doPrint) {
-      if (!cart.length) { alert("Add at least 1 medicine first."); return; }
+      if (!cart.length) { alert("Please add at least 1 medicine first."); return; }
       for (var i = 0; i < cart.length; i++) {
-        var c = cart[i];
-        var invItem = inventory.find(function(m) { return m.id === c.id; });
-        if (invItem) { invItem.stock -= c.qty; }
+        var inv = inventory.find(function(m) { return m.id === cart[i].id; });
+        if (inv) { inv.stock -= cart[i].qty; }
       }
-      document.getElementById("syncStatus").textContent = "✓ UP FSDA Website Stock Auto-Synced: " + new Date().toLocaleTimeString("en-IN");
+      document.getElementById("syncBadge").textContent = "✓ UP FSDA Website Synced: " + new Date().toLocaleTimeString("en-IN");
       if (doPrint) { window.print(); }
       cart = [];
       invCounter++;
@@ -144,11 +207,11 @@
       refreshUI();
     }
 
-    function sendBillWhatsApp() {
+    function sendWhatsApp() {
       var phone = document.getElementById("custPhone").value.replace(/\D/g, "");
       if (phone.length < 10) { alert("Enter 10-digit patient WhatsApp number."); return; }
       var total = document.getElementById("grandTot").textContent;
-      var msg = "Thank you for visiting Kanpur Medicos! Your GST Bill #" + invCounter + " for Rs " + total + " is generated. View our UP FSDA verified stock: " + window.location.origin;
+      var msg = "Thank you for visiting Kanpur Medicos! GST Bill #" + invCounter + " for Rs " + total + " is ready. Check our UP FSDA verified stock: " + window.location.origin;
       window.open("https://wa.me" + phone.slice(-10) + "?text=" + encodeURIComponent(msg), "_blank");
       completeSale(false);
     }
